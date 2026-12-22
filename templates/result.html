@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f5f7fb;
+            color:#1f2937;
+        }
+
+        .container{
+            width:90%;
+            max-width:700px;
+            background:#ffffff;
+            border-radius:18px;
+            padding:40px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            border:1px solid #e5e7eb;
+        }
+
+        .icon{
+            font-size:55px;
+            margin-bottom:10px;
+        }
+
+        h1{
+            font-size:1.8rem;
+            margin-bottom:20px;
+        }
+
+        .result-box{
+            margin:20px 0;
+            padding:20px;
+            border-radius:12px;
+            background:#f9fafb;
+            border:1px solid #e5e7eb;
+        }
+
+        .label{
+            font-size:22px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        .confidence{
+            margin-top:8px;
+            font-size:16px;
+            color:#6b7280;
+        }
+
+        .image-box{
+            margin-top:25px;
+        }
+
+        img{
+            width:100%;
+            max-width:350px;
+            border-radius:12px;
+            border:1px solid #e5e7eb;
+        }
+
+        .back{
+            display:inline-block;
+            margin-top:25px;
+            text-decoration:none;
+            background:#3b82f6;
+            color:white;
+            padding:12px 18px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .back:hover{
+            background:#2563eb;
+            transform:translateY(-2px);
+        }
+
+        .badge{
+            display:inline-block;
+            margin-top:10px;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:bold;
+            background:#eef2ff;
+            color:#3b82f6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🧠</div>
+
+        <h1>Prediction Result</h1>
+
+        <div class="result-box">
+            <div class="label">{{ result }}</div>
+            <div class="confidence">Confidence: {{ confidence }}%</div>
+
+            <div class="badge">
+                AI vs Real Classification
+            </div>
+        </div>
+
+        <div class="image-box">
+            <img src="{{ url_for('static', filename='uploads/' + image) }}">
+        </div>
+
+        <a class="back" href="/">⬅ Back to Home</a>
+
+    </div>
+
+</body>
+</html>
