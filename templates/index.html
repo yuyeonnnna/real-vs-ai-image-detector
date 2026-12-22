@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI vs Real Detector</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f5f7fb;
+            color:#1f2937;
+        }
+
+        .container{
+            width:90%;
+            max-width:600px;
+            background:#ffffff;
+            border-radius:18px;
+            padding:40px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            border:1px solid #e5e7eb;
+        }
+
+        .icon{
+            font-size:60px;
+            margin-bottom:10px;
+        }
+
+        h1{
+            font-size:1.9rem;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            color:#6b7280;
+            margin-bottom:30px;
+            line-height:1.5;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        input[type="file"]{
+            padding:14px;
+            border:2px dashed #cbd5e1;
+            border-radius:12px;
+            background:#f9fafb;
+            cursor:pointer;
+            color:#374151;
+        }
+
+        input[type="file"]:hover{
+            border-color:#3b82f6;
+            background:#f0f6ff;
+        }
+
+        button{
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            background:#3b82f6;
+            color:white;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#2563eb;
+            transform:translateY(-2px);
+        }
+
+        .history-link{
+            display:inline-block;
+            margin-top:25px;
+            text-decoration:none;
+            color:#3b82f6;
+            font-weight:bold;
+            padding:10px 16px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .history-link:hover{
+            background:#eef2ff;
+        }
+
+        .features{
+            margin-top:30px;
+            text-align:left;
+            color:#4b5563;
+        }
+
+        .features h3{
+            margin-bottom:10px;
+        }
+
+        .features ul{
+            padding-left:20px;
+        }
+
+        .features li{
+            margin-bottom:6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🧠</div>
+
+        <h1>AI vs Real Image Detector</h1>
+
+        <p class="subtitle">
+            Upload an image and the system will classify whether it is
+            AI-generated or a real photograph using a deep learning model.
+        </p>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Analyze Image</button>
+        </form>
+
+        <a href="/history" class="history-link">View Prediction History →</a>
+
+        <div class="features">
+            <h3>What this system does</h3>
+            <ul>
+                <li>Detects AI vs Real images</li>
+                <li>Uses MobileNetV2 transfer learning</li>
+                <li>Shows confidence score</li>
+                <li>Saves prediction history</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>
